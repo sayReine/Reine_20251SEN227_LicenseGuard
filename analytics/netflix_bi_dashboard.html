@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LicenseGuard – Netflix Catalogue BI Dashboard</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f7fa;--card:#fff;--tx:#14202b;--mu:#5b6b7a;--bd:#dbe3ea;--c1:#1f6fb2;--c2:#e08a1e;--ok:#2a8f6a;--bad:#c0463c;--track:#e8eef3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--card:#17222d;--tx:#e8eef3;--mu:#9bacbb;--bd:#2a3948;--c1:#5aa9e6;--c2:#f0a94b;--ok:#4cc29a;--bad:#e0766d;--track:#233241}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#17222d;--tx:#e8eef3;--mu:#9bacbb;--bd:#2a3948;--c1:#5aa9e6;--c2:#f0a94b;--ok:#4cc29a;--bad:#e0766d;--track:#233241}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 12px}
+.sub{color:var(--mu);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;padding:6px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;cursor:pointer}
+button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}.kpi span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:130px 1fr 52px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.row i{display:block;height:12px;border-radius:6px;background:var(--c1)}
+.row .t{background:var(--track);border-radius:6px}.row em{font-style:normal;text-align:right;color:var(--mu)}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mu)}
+.col .s{width:100%;display:flex;flex-direction:column;justify-content:flex-end;flex:1}
+.col .s div{width:100%}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.note{color:var(--mu);font-size:12px;margin:8px 0 0}
+ul{margin:0;padding-left:18px}li{margin:5px 0}
+.wide{grid-column:1/-1}
+</style></head><body><main>
+<h1>Netflix catalogue: BI dashboard</h1>
+<p class="sub">Real data from <code>netflix_titles.csv</code> (8,809 titles). Licence records are not shown because they are simulated in Phase IV.</p>
+<div class="bar" id="f"></div>
+<div class="kpis" id="k"></div>
+<div class="grid">
+ <div class="card wide"><h2>Trend: titles added per year</h2><div class="cols" id="y"></div><div class="lg"><span><i style="background:var(--c1)"></i>Movies</span><span><i style="background:var(--c2)"></i>TV shows</span></div><p class="note" id="yn"></p></div>
+ <div class="card"><h2>Top 10 production countries</h2><div id="c"></div><p class="note">Production country, not licensed territory. 831 titles have no country.</p></div>
+ <div class="card"><h2>Top 10 genres</h2><div id="g"></div></div>
+ <div class="card"><h2>Audience ratings</h2><div id="r"></div><p class="note">Unknown = 4 blank + 3 misplaced durations.</p></div>
+ <div class="card"><h2>Data quality (governance): missing values</h2><div id="q"></div><p class="note">Counts measured on the raw file. Nothing is fixed yet.</p></div>
+ <div class="card wide"><h2>What this tells a manager</h2><ul>
+  <li><b>Trend:</b> additions peaked in 2019 (2,016 titles). 2021 is a partial year because the file stops in September 2021, apart from 2 rows added in 2024.</li>
+  <li><b>Benchmark:</b> the United States appears in 3,691 titles, more than three times India (1,046), the next country.</li>
+  <li><b>Mix:</b> movies are 6,132 of 8,809 titles (69.6%); TV shows are 2,677.</li>
+  <li><b>Governance:</b> 29.9% of titles have no director, so reports that use director would be unreliable.</li>
+  <li><b>For LicenseGuard:</b> a catalogue this size is why licence checks must be automatic and not manual.</li></ul></div>
+</div></main>
+<script>
+var D={"all": {"n": 8809, "countries": 122, "genres": 48, "topc": [["United States", 3691], ["India", 1046], ["United Kingdom", 806], ["Canada", 445], ["France", 393], ["Japan", 318], ["Spain", 232], ["South Korea", 232], ["Germany", 226], ["Mexico", 169]], "topg": [["International Movies", 2752], ["Dramas", 2427], ["Comedies", 1674], ["International TV Shows", 1351], ["Documentaries", 869], ["Action & Adventure", 859], ["TV Dramas", 763], ["Independent Movies", 756], ["Children & Family Movies", 641], ["Romantic Movies", 616]], "rate": [["TV-MA", 3208], ["TV-14", 2160], ["TV-PG", 863], ["R", 799], ["PG-13", 490], ["TV-Y7", 334], ["TV-Y", 307], ["PG", 287], ["TV-G", 220], ["NR", 80], ["G", 41], ["Unknown", 7], ["TV-Y7-FV", 6], ["NC-17", 3], ["UR", 3], ["A", 1]], "years": {"2008": 2, "2009": 2, "2010": 1, "2011": 13, "2012": 3, "2013": 11, "2014": 24, "2015": 82, "2016": 429, "2017": 1188, "2018": 1649, "2019": 2016, "2020": 1879, "2021": 1498, "2024": 2}}, "Movie": {"n": 6132, "countries": 117, "genres": 23, "topc": [["United States", 2753], ["India", 962], ["United Kingdom", 534], ["Canada", 319], ["France", 303], ["Germany", 182], ["Spain", 171], ["Japan", 119], ["China", 114], ["Mexico", 111]], "topg": [["International Movies", 2752], ["Dramas", 2427], ["Comedies", 1674], ["Documentaries", 869], ["Action & Adventure", 859], ["Independent Movies", 756], ["Children & Family Movies", 641], ["Romantic Movies", 616], ["Thrillers", 577], ["Music & Musicals", 375]], "rate": [["TV-MA", 2062], ["TV-14", 1427], ["R", 797], ["TV-PG", 540], ["PG-13", 490], ["PG", 287], ["TV-Y7", 139], ["TV-Y", 131], ["TV-G", 126], ["NR", 75], ["G", 41], ["Unknown", 5], ["TV-Y7-FV", 5], ["NC-17", 3], ["UR", 3], ["A", 1]], "years": {"2008": 1, "2009": 2, "2010": 1, "2011": 13, "2012": 3, "2013": 6, "2014": 19, "2015": 56, "2016": 253, "2017": 839, "2018": 1237, "2019": 1424, "2020": 1284, "2021": 993, "2024": 1}}, "TV Show": {"n": 2677, "countries": 65, "genres": 25, "topc": [["United States", 938], ["United Kingdom", 272], ["Japan", 199], ["South Korea", 171], ["Canada", 126], ["France", 90], ["India", 84], ["Taiwan", 70], ["Australia", 66], ["Spain", 61]], "topg": [["International TV Shows", 1351], ["TV Dramas", 763], ["TV Comedies", 581], ["Crime TV Shows", 470], ["Kids' TV", 451], ["Docuseries", 395], ["Romantic TV Shows", 370], ["Reality TV", 255], ["British TV Shows", 253], ["Anime Series", 176]], "rate": [["TV-MA", 1146], ["TV-14", 733], ["TV-PG", 323], ["TV-Y7", 195], ["TV-Y", 176], ["TV-G", 94], ["NR", 5], ["R", 2], ["Unknown", 2], ["TV-Y7-FV", 1]], "years": {"2008": 1, "2013": 5, "2014": 5, "2015": 26, "2016": 176, "2017": 349, "2018": 412, "2019": 592, "2020": 595, "2021": 505, "2024": 1}}, "miss": {"director": 2634, "country": 831, "cast": 825, "date_added": 10, "rating": 4, "duration": 3}, "total": 8809};var cur="all";
+var NM={all:"All titles",Movie:"Movies","TV Show":"TV shows"};
+function fmt(n){return n.toLocaleString("en-US")}
+function bars(id,rows,max){var h="";rows.forEach(function(r){h+='<div class="row"><span class="n" title="'+r[0]+'">'+r[0]+'</span><span class="t"><i style="width:'+(100*r[1]/max)+'%"></i></span><em>'+fmt(r[1])+'</em></div>'});document.getElementById(id).innerHTML=h}
+function render(){
+ var d=D[cur];
+ document.querySelectorAll("#f button").forEach(function(b){b.className=b.dataset.k===cur?"on":""});
+ var ky=Object.keys(d.years).sort(function(a,b){return d.years[b]-d.years[a]})[0];
+ document.getElementById("k").innerHTML=[[fmt(d.n),"Titles"],[d.countries,"Production countries"],[d.genres,"Genres"],[ky+" ("+fmt(d.years[ky])+")","Peak year of additions"]].map(function(x){return '<div class="card kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+ var yrs=[2014,2015,2016,2017,2018,2019,2020,2021],mx=1,shown=0;
+ yrs.forEach(function(y){var m=cur==="TV Show"?0:(D.Movie.years[y]||0),t=cur==="Movie"?0:(D["TV Show"].years[y]||0);mx=Math.max(mx,m+t)});
+ document.getElementById("y").innerHTML=yrs.map(function(y){var m=cur==="TV Show"?0:(D.Movie.years[y]||0),t=cur==="Movie"?0:(D["TV Show"].years[y]||0);shown+=m+t;
+  return '<div class="col" title="'+y+': '+fmt(m)+' movies, '+fmt(t)+' TV shows"><div class="s"><div style="height:'+(100*t/mx)+'%;background:var(--c2)"></div><div style="height:'+(100*m/mx)+'%;background:var(--c1)"></div></div>'+y+'</div>'}).join("");
+ var all=0;Object.keys(d.years).forEach(function(k){all+=d.years[k]});
+ document.getElementById("yn").textContent="Showing 2014 to 2021. "+fmt(all-shown)+" titles added in other years (2008 to 2013 and 2024) are not drawn.";
+ bars("c",d.topc,d.topc[0][1]);bars("g",d.topg,d.topg[0][1]);bars("r",d.rate,d.rate[0][1]);
+}
+document.getElementById("f").innerHTML=Object.keys(NM).map(function(k){return '<button data-k="'+k+'">'+NM[k]+'</button>'}).join("");
+document.getElementById("f").onclick=function(e){if(e.target.dataset.k){cur=e.target.dataset.k;render()}};
+var tot=D.total,qn={director:"Director",country:"Country",cast:"Cast",date_added:"Date added",rating:"Rating",duration:"Duration"};
+document.getElementById("q").innerHTML=Object.keys(qn).map(function(k){var v=D.miss[k],p=100*v/tot;return '<div class="row"><span class="n">'+qn[k]+'</span><span class="t"><i style="width:'+Math.max(p,0.6)+'%;background:var(--bad)"></i></span><em>'+fmt(v)+'</em></div>'}).join("");
+render();
+</script></body></html>
