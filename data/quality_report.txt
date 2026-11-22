@@ -1,0 +1,55 @@
+﻿== File structure ==
+Invalid UTF-8 bytes (shown as replacement characters): 12
+CRLF line endings: 8810
+Empty extra columns (trailing commas): 14 | all empty: True
+File: data/raw/netflix_titles.csv
+Records: 8809
+Columns (12): show_id, type, title, director, cast, country, date_added, release_year, rating, duration, listed_in, description
+
+== Missing or blank values per column ==
+show_id              0  (0.0%)
+type                 0  (0.0%)
+title                0  (0.0%)
+director          2634  (29.9%)
+cast               825  (9.4%)
+country            831  (9.4%)
+date_added          10  (0.1%)
+release_year         0  (0.0%)
+rating               4  (0.0%)
+duration             3  (0.0%)
+listed_in            0  (0.0%)
+description          0  (0.0%)
+
+== Duplicates ==
+Fully duplicated rows: 0
+Repeated show_id: 0
+Same title + year + type: 3
+
+== Multi-valued columns (repeating groups) ==
+country: 1320 rows hold more than one value (comma separated)
+listed_in: 6789 rows hold more than one value (comma separated)
+cast: 7103 rows hold more than one value (comma separated)
+director: 614 rows hold more than one value (comma separated)
+
+== Country spellings ==
+Distinct country values after splitting: 122
+Names with more than one spelling (case only): 0
+Values with stray spaces in raw column: 0
+
+== date_added (stored as text) ==
+Values with leading/trailing spaces: 88
+Non-empty values not matching 'Month D, YYYY': 0
+
+== duration (text with units) ==
+Minutes format ('90 min'): 6129
+Seasons format ('2 Seasons'): 2677
+Other non-empty formats: 0
+
+== rating ==
+Distinct values: 18
+Values that look like a duration (misplaced): 3
+
+== release_year ==
+Not numeric: 0 | range: 1925 - 2024
+
+Reminder: report these counts in the dataset card. Do NOT fix anything yet.
