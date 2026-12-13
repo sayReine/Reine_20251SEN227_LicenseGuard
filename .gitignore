@@ -1,0 +1,12 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+
+# Local exports and logs (regenerate with innovation/oracle_export.py)
+*.log
+*.bad
+*.trc
+
+# OS files
+Thumbs.db
+.DS_Store
