@@ -25,6 +25,7 @@ LicenseGuard's innovation is **smart automation combined with an interactive int
 | `dashboard.py` | Streamlit app: displays live data and calls `sp_publish_title` / `sp_safe_search_titles` (live mode + offline snapshot mode) |
 | `oracle_export.py` | Exports the same queries from the PDB to `data/dashboard_data.json` (offline fallback / demo backup) |
 | `grants_for_dashboard.sql` | Viewer-role grants: read-only SELECTs + EXECUTE only on the procedures the app calls; proof queries |
+| `apply_grants.py` | Applies the same grants through python-oracledb (`LG_DB_*` env credentials), for machines without SQL Developer open |
 | `scheduler_nightly_job.sql` | Parameterless wrapper + `DBMS_SCHEDULER` nightly job (`NIGHTLY_LGUARD_JOB`) |
 | `requirements.txt` | Python dependencies |
 | `screenshots/` | Evidence screenshots (see below) |
@@ -37,8 +38,8 @@ LicenseGuard's innovation is **smart automation combined with an interactive int
 
 ## How to connect it to the PDB
 
-1. Install the dependencies: `pip install -r innovation/requirements.txt`.
-2. In SQL Developer, as `REINE_ADMIN`, run `innovation/grants_for_dashboard.sql` (SELECTs for display + EXECUTE only on `sp_publish_title` and `sp_safe_search_titles` for the app's procedure calls).
+1. Install the dependencies: `pip install -r innovation/requirements.txt` (for live mode also `pip install python-oracledb`).
+2. As `REINE_ADMIN`, apply the viewer grants either by running `innovation/grants_for_dashboard.sql` in SQL Developer or by running `innovation/apply_grants.py` (set the `LG_DB_*` variables for `REINE_ADMIN` first).
 3. Run `innovation/scheduler_nightly_job.sql` as `REINE_ADMIN` to create the nightly `DBMS_SCHEDULER` job.
 4. Set the connection details as environment variables (never commit passwords). PowerShell:
 
