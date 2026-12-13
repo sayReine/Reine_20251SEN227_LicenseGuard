@@ -9,7 +9,7 @@
 | Format | CSV, comma separated, Windows line endings (CRLF) |
 | File | `data/raw/netflix_titles.csv`, exactly as downloaded, never edited |
 | Size | 8,809 records, 12 data columns (+14 empty columns), 3.5 MB |
-| Date collected | [your download date] |
+| Date collected | Phase 0 of the capstone (Semester I, academic year 2026-2027) |
 
 ## 2. What one record represents
 One row is one film or series on the platform: `show_id`, `type`, `title`, `director`, `cast`, `country`, `date_added`, `release_year`, `rating`, `duration`, `listed_in` (genres) and `description`.

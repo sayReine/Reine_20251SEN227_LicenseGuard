@@ -25,8 +25,10 @@ DECLARE
 BEGIN
   exec_ignore('CREATE ROLE role_lguard_viewer');
   exec_ignore('CREATE ROLE role_lguard_operator');
-  exec_ignore('CREATE USER lguard_viewer IDENTIFIED BY "ViewOnly#2026" DEFAULT TABLESPACE users QUOTA 0M ON users');
-  exec_ignore('CREATE USER lguard_operator IDENTIFIED BY "OperGuard#2026" DEFAULT TABLESPACE users QUOTA 10M ON users');
+  -- Placeholder passwords: replace interactively before running (SET DEFINE ON
+  -- prompts for &viewer_pwd / &operator_pwd). Never commit real credentials.
+  exec_ignore('CREATE USER lguard_viewer IDENTIFIED BY "CHANGE_ME_VIEWER_PWD_INTERACTIVELY" DEFAULT TABLESPACE users QUOTA 0M ON users');
+  exec_ignore('CREATE USER lguard_operator IDENTIFIED BY "CHANGE_ME_OPERATOR_PWD_INTERACTIVELY" DEFAULT TABLESPACE users QUOTA 10M ON users');
 END;
 /
 

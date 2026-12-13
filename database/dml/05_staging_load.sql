@@ -49,8 +49,9 @@ CREATE TABLE stg_netflix (
      4. Finish. Wait for "Import complete".
 
    WAY B - SQL*Loader (command line, in the folder that holds the CSV):
-        sqlldr userid=reine_admin/Reine@//localhost:1521/b_20251sen227_reine_lguard_db
+        sqlldr userid=reine_admin/<enter-your-pwd>@//localhost:1521/b_20251sen227_reine_lguard_db
                control=05_staging_load.ctl log=stg_load.log skip=1
+               (enter the password interactively - never store it in the repository)
    --------------------------------------------------------------- */
 
 -- ======== CHECKS after the load (screenshot these) ========

@@ -12,7 +12,8 @@ WHERE NAME = 'B_20251SEN227_REINE_LGUARD_DB';
 
 CREATE PLUGGABLE DATABASE b_20251sen227_reine_lguard_db
     ADMIN USER reine_admin
-    IDENTIFIED BY "Reine"
+    -- Password is supplied interactively; never store real passwords in the repository.
+    IDENTIFIED BY "&PDB_ADMIN_PWD"
     ROLES = (DBA);
 
 

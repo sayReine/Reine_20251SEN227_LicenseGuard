@@ -392,8 +392,9 @@ BEGIN
 
   run_stmt('CREATE ROLE role_lguard_viewer');
   run_stmt('CREATE ROLE role_lguard_operator');
-  run_stmt('CREATE USER lguard_viewer IDENTIFIED BY "ViewOnly#2026" DEFAULT TABLESPACE ' || v_def_ts || ' QUOTA 0M ON ' || v_def_ts);
-  run_stmt('CREATE USER lguard_operator IDENTIFIED BY "OperGuard#2026" DEFAULT TABLESPACE ' || v_def_ts || ' QUOTA 10M ON ' || v_def_ts);
+  -- Placeholder passwords: replace interactively before running. Never commit credentials.
+  run_stmt('CREATE USER lguard_viewer IDENTIFIED BY "CHANGE_ME_VIEWER_PWD_INTERACTIVELY" DEFAULT TABLESPACE ' || v_def_ts || ' QUOTA 0M ON ' || v_def_ts);
+  run_stmt('CREATE USER lguard_operator IDENTIFIED BY "CHANGE_ME_OPERATOR_PWD_INTERACTIVELY" DEFAULT TABLESPACE ' || v_def_ts || ' QUOTA 10M ON ' || v_def_ts);
 END;
 /
 

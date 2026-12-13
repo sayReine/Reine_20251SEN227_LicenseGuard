@@ -1,7 +1,7 @@
 # Phase I — Business Process Model & Documentation
 
 ## 1. Overview & Diagram Reference
-- **BPMN Diagram File:** `docs/bpmn/business_process.svg` (also exportable as PNG/PDF)
+- **BPMN Diagram File:** `docs/process/business_process.svg` (source `docs/process/business_process.bpmn`)
 - **System Name:** LicenseGuard — Streaming Licence Expiry and Country Compliance Monitor
 - **Simulated Platform Context:** East African regional streaming platform operating across Rwanda (`RW`), Kenya (`KE`), Uganda (`UG`), Tanzania (`TZ`), and Burundi (`BI`).
 

@@ -1,0 +1,2 @@
+dashboard_data.json is exported here by innovation/oracle_export.py.
+It is a snapshot of the real PDB data used by the dashboard's offline mode.
