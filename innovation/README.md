@@ -78,6 +78,16 @@ Demo script for the Publish tab:
 3. Repeat with an unlicensed country (e.g. `KE`) - the app shows the database's own denial (`PUBLICATION BLOCKED: ... -20104`) and the Compliance tab shows the same attempt as DENIED in `AUDIT_LOG`.
 4. For the weekday/holiday proof, set the simulated date in SQL Developer first (`EXEC pkg_audit_ctx.set_simulated_date(DATE '2026-12-09');`), press publish again to see ORA-20102 from the trigger through the app, then clear it (`EXEC pkg_audit_ctx.clear_simulated_date;`).
 
+## Deploying to Streamlit Community Cloud (snapshot mode)
+
+The deployed app at `licenseguard.streamlit.app` runs on Streamlit's servers, so it cannot open a TCP session to the Oracle PDB that lives on your own machine - and its runtime (Python 3.14) cannot install `python-oracledb` at all (no wheels published yet). The deployment therefore runs in **OFFLINE snapshot mode** using data exported from your real PDB:
+
+1. On your machine, with the PDB running: `python innovation/oracle_export.py` (after setting the `LG_DB_*` variables). This writes `innovation/data/dashboard_data.json` - a snapshot of the same live queries.
+2. Commit and push that JSON file (it is real data from your PDB; refresh and re-push it whenever you want the deployed app updated).
+3. In the Streamlit Cloud app settings, keep the main module path `innovation/dashboard.py`. The dependency step now installs only `streamlit` and `pandas` (see `innovation/requirements.txt`), so the build succeeds.
+4. Reboot the cloud app. Its banner will read **OFFLINE MODE - snapshot exported from the PDB ...**, which is the expected and honest behaviour for a cloud copy; the Publish tab shows its live-mode-only notice there.
+5. The final exam demo is performed **locally in LIVE MODE** (previous section), where the app calls `sp_publish_title` and the triggers deny/audit in real time. If you ever want the cloud app live as well, host the database on a reachable endpoint (or an Oracle Cloud ADB), then add `python-oracledb` back to `requirements.txt` and set the connection details in the app's **Secrets** (never in code).
+
 ## How to run
 
 ```text

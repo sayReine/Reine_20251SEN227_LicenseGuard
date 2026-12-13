@@ -1,5 +1,14 @@
 # LicenseGuard innovation layer (Phase VII)
+#
+# Streamlit Community Cloud deployment note:
+#   python-oracledb is intentionally NOT listed here. The cloud runtime uses
+#   Python 3.14, for which python-oracledb wheels are not published yet
+#   ("No matching distribution found for python-oracledb"), which broke the
+#   deployment. On the cloud the dashboard runs in OFFLINE snapshot mode from
+#   data/dashboard_data.json exported from the real PDB. For the LIVE demo on
+#   your own machine, install the driver separately:
+#       pip install python-oracledb     # thin mode, no Oracle client needed
+#
 # Install with:  pip install -r innovation/requirements.txt
 streamlit>=1.40
 pandas>=2.0
-python-oracledb>=2.4      # thin mode - no Oracle client install needed

@@ -283,16 +283,18 @@ if data is None:
 
 if data is None:
     st.error(
-        "No data source. Either set LG_DB_PWD (live mode) or run "
-        "`python innovation/oracle_export.py` first to export "
-        "innovation/data/dashboard_data.json from the PDB."
+        "No data source yet. For the local LIVE demo set LG_DB_PWD and restart; "
+        "to feed the deployed cloud app, run `python innovation/oracle_export.py` "
+        "on your machine (it reads the PDB) and commit the resulting "
+        "innovation/data/dashboard_data.json - the app will then show OFFLINE MODE."
     )
     st.stop()
 
 st.success(
     "LIVE MODE - reading PDB b_20251sen227_reine_lguard_db as read-only lguard_viewer."
     if mode == "live"
-    else "OFFLINE MODE - snapshot exported from the PDB by innovation/oracle_export.py."
+    else "OFFLINE MODE - snapshot exported from the PDB by innovation/oracle_export.py "
+         "(this is the expected mode for the Streamlit Community Cloud deployment)."
 )
 
 # Explicit dynamic refresh: clears the 60-second cache and pulls fresh rows
