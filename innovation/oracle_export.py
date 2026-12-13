@@ -33,16 +33,20 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 
 QUERIES = {
     "kpi": f"""
-        SELECT (SELECT COUNT(*) FROM {SCHEMA}.title)                    AS titles,
-               (SELECT COUNT(*) FROM {SCHEMA}.licensor)                AS licensors,
-               (SELECT COUNT(*) FROM {SCHEMA}.country)                 AS countries,
-               (SELECT COUNT(*) FROM {SCHEMA}.licence)                 AS licences,
-               SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)  AS active_licences,
-               SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)  AS expired_licences,
-               SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)  AS cancelled_licences,
-               ROUND(SUM(CASE WHEN status = 'ACTIVE' THEN fee ELSE 0 END), 2) AS active_portfolio_fee,
-               ROUND(AVG(fee), 2)                                      AS avg_fee
-          FROM {SCHEMA}.licence
+        SELECT (SELECT COUNT(*) FROM {SCHEMA}.title)                                          AS titles,
+               (SELECT COUNT(*) FROM {SCHEMA}.licensor)                                       AS licensors,
+               (SELECT COUNT(*) FROM {SCHEMA}.country)                                       AS countries,
+               (SELECT COUNT(*) FROM {SCHEMA}.licence)                                       AS licences,
+               (SELECT SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)
+                  FROM {SCHEMA}.licence)                                                      AS active_licences,
+               (SELECT SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)
+                  FROM {SCHEMA}.licence)                                                      AS expired_licences,
+               (SELECT SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)
+                  FROM {SCHEMA}.licence)                                                      AS cancelled_licences,
+               (SELECT ROUND(SUM(CASE WHEN status = 'ACTIVE' THEN fee ELSE 0 END), 2)
+                  FROM {SCHEMA}.licence)                                                      AS active_portfolio_fee,
+               (SELECT ROUND(AVG(fee), 2) FROM {SCHEMA}.licence)                             AS avg_fee
+          FROM dual
     """,
     "expiry": f"""
         SELECT CASE WHEN d <= 30 THEN '0-30 days'

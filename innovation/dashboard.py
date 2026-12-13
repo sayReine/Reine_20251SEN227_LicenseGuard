@@ -66,7 +66,10 @@ def connect():
 
 
 def q(conn, sql, params=None):
-    return pd.read_sql(sql, con=conn, params=params)
+    df = pd.read_sql(sql, con=conn, params=params)
+    # Oracle returns UPPERCASE column names; normalise so tabs read lowercase keys.
+    df.columns = [str(c).lower() for c in df.columns]
+    return df
 
 
 @st.cache_data(show_spinner=False, ttl=60)
@@ -78,18 +81,23 @@ def load_live(db_user, db_host, db_port, db_service):
         data["kpi"] = q(
             conn,
             f"""
-            SELECT (SELECT COUNT(*) FROM {SCHEMA}.title)                    AS titles,
-                   (SELECT COUNT(*) FROM {SCHEMA}.licensor)                 AS licensors,
-                   (SELECT COUNT(*) FROM {SCHEMA}.country)                  AS countries,
-                   (SELECT COUNT(*) FROM {SCHEMA}.licence)                  AS licences,
-                   SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)     AS active_licences,
-                   SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)    AS expired_licences,
-                   SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)     AS cancelled_licences,
-                   ROUND(SUM(CASE WHEN status = 'ACTIVE' THEN fee ELSE 0 END), 2) AS active_portfolio_fee,
-                   ROUND(AVG(fee), 2)                                        AS avg_fee
-              FROM {SCHEMA}.licence
+            SELECT (SELECT COUNT(*) FROM {SCHEMA}.title)                                          AS titles,
+                   (SELECT COUNT(*) FROM {SCHEMA}.licensor)                                       AS licensors,
+                   (SELECT COUNT(*) FROM {SCHEMA}.country)                                       AS countries,
+                   (SELECT COUNT(*) FROM {SCHEMA}.licence)                                       AS licences,
+                   (SELECT SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)
+                      FROM {SCHEMA}.licence)                                                      AS active_licences,
+                   (SELECT SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)
+                      FROM {SCHEMA}.licence)                                                      AS expired_licences,
+                   (SELECT SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)
+                      FROM {SCHEMA}.licence)                                                      AS cancelled_licences,
+                   (SELECT ROUND(SUM(CASE WHEN status = 'ACTIVE' THEN fee ELSE 0 END), 2)
+                      FROM {SCHEMA}.licence)                                                      AS active_portfolio_fee,
+                   (SELECT ROUND(AVG(fee), 2) FROM {SCHEMA}.licence)                             AS avg_fee
+              FROM dual
             """,
         ).iloc[0].to_dict()
+        data["kpi"] = {str(k).lower(): v for k, v in data["kpi"].items()}
 
         data["expiry"] = q(
             conn,
@@ -211,7 +219,15 @@ def load_offline():
     if not FALLBACK_JSON.exists():
         return None
     raw = json.loads(FALLBACK_JSON.read_text())
-    return {k: pd.DataFrame(v) if isinstance(v, list) else v for k, v in raw.items()}
+    out = {}
+    for key, value in raw.items():
+        if isinstance(value, dict):  # the kpi row
+            out[key] = {str(k).lower(): v for k, v in value.items()}
+        elif isinstance(value, list):
+            df = pd.DataFrame(value)
+            df.columns = [str(c).lower() for c in df.columns]
+            out[key] = df
+    return out
 
 
 def call_sp_publish_title(title_id, country_code):

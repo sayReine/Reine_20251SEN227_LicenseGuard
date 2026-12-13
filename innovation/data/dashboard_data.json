@@ -1,0 +1,577 @@
+{
+  "kpi": {
+    "TITLES": 8805.0,
+    "LICENSORS": 24.0,
+    "COUNTRIES": 124.0,
+    "LICENCES": 600.0,
+    "ACTIVE_LICENCES": 249.0,
+    "EXPIRED_LICENCES": 321.0,
+    "CANCELLED_LICENCES": 30.0,
+    "ACTIVE_PORTFOLIO_FEE": 32296337.87,
+    "AVG_FEE": 131793.67
+  },
+  "expiry": [
+    {
+      "HORIZON": "0-30 days",
+      "LICENCES": 9,
+      "FEE_AT_RISK": 1403527.21
+    },
+    {
+      "HORIZON": "31-60 days",
+      "LICENCES": 11,
+      "FEE_AT_RISK": 1507226.6
+    },
+    {
+      "HORIZON": "61-90 days",
+      "LICENCES": 8,
+      "FEE_AT_RISK": 1236631.77
+    },
+    {
+      "HORIZON": "over 90 days",
+      "LICENCES": 221,
+      "FEE_AT_RISK": 28148952.29
+    }
+  ],
+  "country_ranking": [
+    {
+      "COUNTRY_CODE": "BM",
+      "LICENSED_TITLES": 10,
+      "ACTIVE_LICENCES": 10
+    },
+    {
+      "COUNTRY_CODE": "SG",
+      "LICENSED_TITLES": 10,
+      "ACTIVE_LICENCES": 10
+    },
+    {
+      "COUNTRY_CODE": "LK",
+      "LICENSED_TITLES": 9,
+      "ACTIVE_LICENCES": 9
+    },
+    {
+      "COUNTRY_CODE": "LV",
+      "LICENSED_TITLES": 9,
+      "ACTIVE_LICENCES": 9
+    },
+    {
+      "COUNTRY_CODE": "SE",
+      "LICENSED_TITLES": 9,
+      "ACTIVE_LICENCES": 9
+    },
+    {
+      "COUNTRY_CODE": "AF",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "AZ",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "BS",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "CL",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "DD",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "DO",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "DZ",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "KR",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "MU",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    },
+    {
+      "COUNTRY_CODE": "PH",
+      "LICENSED_TITLES": 8,
+      "ACTIVE_LICENCES": 8
+    }
+  ],
+  "costliest": [
+    {
+      "LICENCE_ID": 606,
+      "TITLE_NAME": "Waarrior Savitri",
+      "LICENSOR_NAME": "Everlight Entertainment",
+      "START_DATE": "2021-12-24",
+      "END_DATE": "2023-07-13",
+      "FEE": 249715.02,
+      "FEE_PER_DAY": 441.19
+    },
+    {
+      "LICENCE_ID": 555,
+      "TITLE_NAME": "Shahanpan Dega Deva",
+      "LICENSOR_NAME": "Umoja Content Hub",
+      "START_DATE": "2023-07-03",
+      "END_DATE": "2026-06-05",
+      "FEE": 249705.15,
+      "FEE_PER_DAY": 233.81
+    },
+    {
+      "LICENCE_ID": 259,
+      "TITLE_NAME": "Let's Eat 2",
+      "LICENSOR_NAME": "Jacaranda Pictures",
+      "START_DATE": "2022-01-29",
+      "END_DATE": "2025-11-03",
+      "FEE": 249321.6,
+      "FEE_PER_DAY": 181.46
+    },
+    {
+      "LICENCE_ID": 249,
+      "TITLE_NAME": "Fractured",
+      "LICENSOR_NAME": "Vega Rights Agency",
+      "START_DATE": "2025-03-25",
+      "END_DATE": "2027-03-17",
+      "FEE": 249212.43,
+      "FEE_PER_DAY": 345.17
+    },
+    {
+      "LICENCE_ID": 311,
+      "TITLE_NAME": "Mo Amer: The Vagabond",
+      "LICENSOR_NAME": "Pampas Content",
+      "START_DATE": "2022-06-24",
+      "END_DATE": "2023-08-07",
+      "FEE": 248364.76,
+      "FEE_PER_DAY": 607.25
+    },
+    {
+      "LICENCE_ID": 111,
+      "TITLE_NAME": "Penguins of Madagascar: The Movie",
+      "LICENSOR_NAME": "Willow Glen Pictures",
+      "START_DATE": "2024-05-10",
+      "END_DATE": "2027-08-30",
+      "FEE": 247775.16,
+      "FEE_PER_DAY": 205.28
+    },
+    {
+      "LICENCE_ID": 497,
+      "TITLE_NAME": "Mala Kahich Problem Nahi",
+      "LICENSOR_NAME": "Oasis Broadcast Rights",
+      "START_DATE": "2021-06-23",
+      "END_DATE": "2022-12-30",
+      "FEE": 247606.5,
+      "FEE_PER_DAY": 446.14
+    },
+    {
+      "LICENCE_ID": 592,
+      "TITLE_NAME": "The Push",
+      "LICENSOR_NAME": "Lumen Distribution",
+      "START_DATE": "2022-07-04",
+      "END_DATE": "2025-08-01",
+      "FEE": 247496.91,
+      "FEE_PER_DAY": 220.19
+    },
+    {
+      "LICENCE_ID": 419,
+      "TITLE_NAME": "Apollo 18",
+      "LICENSOR_NAME": "Willow Glen Pictures",
+      "START_DATE": "2021-10-18",
+      "END_DATE": "2023-12-29",
+      "FEE": 247338.15,
+      "FEE_PER_DAY": 308.4
+    },
+    {
+      "LICENCE_ID": 317,
+      "TITLE_NAME": "Mobile Suit Gundam UC",
+      "LICENSOR_NAME": "Sahara Sky Media",
+      "START_DATE": "2021-09-13",
+      "END_DATE": "2024-02-07",
+      "FEE": 246942.35,
+      "FEE_PER_DAY": 281.58
+    },
+    {
+      "LICENCE_ID": 222,
+      "TITLE_NAME": "Live Twice, Love Once",
+      "LICENSOR_NAME": "Kigali Lakes Media",
+      "START_DATE": "2023-09-03",
+      "END_DATE": "2025-10-28",
+      "FEE": 246294.49,
+      "FEE_PER_DAY": 313.35
+    },
+    {
+      "LICENCE_ID": 428,
+      "TITLE_NAME": "Bobby Sands: 66 Days",
+      "LICENSOR_NAME": "Blue Savanna Films",
+      "START_DATE": "2024-08-24",
+      "END_DATE": "2026-03-16",
+      "FEE": 244608.62,
+      "FEE_PER_DAY": 429.89
+    }
+  ],
+  "alerts": [
+    {
+      "STATUS": "OPEN",
+      "ALERTS": 87
+    },
+    {
+      "STATUS": "CLOSED",
+      "ALERTS": 54
+    }
+  ],
+  "publications": [
+    {
+      "STATUS": "LIVE",
+      "PUBLICATIONS": 487
+    },
+    {
+      "STATUS": "UNPUBLISHED",
+      "PUBLICATIONS": 929
+    }
+  ],
+  "coverage_check": [
+    {
+      "PUBLICATION_ID": 24,
+      "TITLE_ID": 22,
+      "COUNTRY_CODE": "DZ",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 31,
+      "TITLE_ID": 55,
+      "COUNTRY_CODE": "BG",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 32,
+      "TITLE_ID": 55,
+      "COUNTRY_CODE": "SE",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 41,
+      "TITLE_ID": 127,
+      "COUNTRY_CODE": "CU",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 42,
+      "TITLE_ID": 127,
+      "COUNTRY_CODE": "SE",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 43,
+      "TITLE_ID": 138,
+      "COUNTRY_CODE": "ID",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 44,
+      "TITLE_ID": 138,
+      "COUNTRY_CODE": "JP",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 45,
+      "TITLE_ID": 138,
+      "COUNTRY_CODE": "ZA",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 46,
+      "TITLE_ID": 161,
+      "COUNTRY_CODE": "BY",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 48,
+      "TITLE_ID": 161,
+      "COUNTRY_CODE": "QA",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 49,
+      "TITLE_ID": 161,
+      "COUNTRY_CODE": "SN",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    },
+    {
+      "PUBLICATION_ID": 50,
+      "TITLE_ID": 165,
+      "COUNTRY_CODE": "CU",
+      "STATUS": "LIVE",
+      "STILL_LICENSED": 1
+    }
+  ],
+  "audit": [
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 6
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "DELETE",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 6
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "DELETE",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 6
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 6
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "DELETE",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "INSERT",
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "DELETE",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "UPDATE",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 4
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 3
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 2
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "TITLE",
+      "DML_OPERATION": "SELECT_SEARCH",
+      "ATTEMPT_RESULT": "DENIED",
+      "ATTEMPTS": 2
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "RATING",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "TITLE_GENRE",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "TITLE_COUNTRY",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "RENEWAL",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    },
+    {
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "ALERT",
+      "DML_OPERATION": null,
+      "ATTEMPT_RESULT": "ALLOWED",
+      "ATTEMPTS": 1
+    }
+  ],
+  "denied_recent": [
+    {
+      "AT_": "2026-12-13 00:03:55",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "TITLE",
+      "DML_OPERATION": "SELECT_SEARCH",
+      "DENIAL_REASON": "Suspected SQLi payload in country_code: RW' UNION SELECT * FROM dual--"
+    },
+    {
+      "AT_": "2026-12-13 00:03:55",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "TITLE",
+      "DML_OPERATION": "SELECT_SEARCH",
+      "DENIAL_REASON": "Suspected SQLi payload in title_keyword: ' OR 1=1 --"
+    },
+    {
+      "AT_": "2026-12-12 23:59:58",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Public holiday restriction (Boxing Day on 2026-12-26): DML changes are forbidden."
+    },
+    {
+      "AT_": "2026-12-12 23:59:58",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Geo-compliance block: Title 1 has no active unexpired licence covering country KE"
+    },
+    {
+      "AT_": "2026-12-12 23:59:58",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "DELETE",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:58",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "UPDATE",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:58",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:50",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Public holiday restriction (Boxing Day on 2026-12-26): DML changes are forbidden."
+    },
+    {
+      "AT_": "2026-12-12 23:59:50",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Geo-compliance block: Title 1 has no active unexpired licence covering country KE"
+    },
+    {
+      "AT_": "2026-12-12 23:59:50",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "DELETE",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:50",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "UPDATE",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:50",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    },
+    {
+      "AT_": "2026-12-12 23:59:46",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Public holiday restriction (Boxing Day on 2026-12-26): DML changes are forbidden."
+    },
+    {
+      "AT_": "2026-12-12 23:59:46",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "PUBLICATION",
+      "DML_OPERATION": "INSERT",
+      "DENIAL_REASON": "Geo-compliance block: Title 1 has no active unexpired licence covering country KE"
+    },
+    {
+      "AT_": "2026-12-12 23:59:46",
+      "DB_USER": "REINE_ADMIN",
+      "TABLE_NAME": "LICENCE_TERRITORY",
+      "DML_OPERATION": "DELETE",
+      "DENIAL_REASON": "Weekday restriction (Wednesday, 2026-12-09): DML changes on LicenseGuard tables are forbid"
+    }
+  ]
+}
