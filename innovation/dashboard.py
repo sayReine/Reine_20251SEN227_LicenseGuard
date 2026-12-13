@@ -8,21 +8,29 @@ Course      : INSY 8311 - Database Development with PL/SQL
 Instructor  : Eric Maniraguha
 Phase       : VII - Innovation
 File        : innovation/dashboard.py
-Description : Live Streamlit compliance dashboard for LicenseGuard.
-              Connects to the Oracle PDB b_20251sen227_reine_lguard_db
-              as the READ-ONLY user lguard_viewer (role_lguard_viewer)
-              and reads licence KPIs, expiry horizons, cost rankings,
-              publication coverage and DENIED audit attempts.
-              Business rules stay in PL/SQL: this tool only reads the
-              data and calls granted read-only functions.
+Description : LicenseGuard innovation layer - Streamlit interface over the
+              Oracle PDB b_20251sen227_reine_lguard_db.
+
+              Innovation = smart automation + an interactive app:
+                * DBMS_SCHEDULER job NIGHTLY_LGUARD_JOB runs
+                  pkg_licence_guard.run_nightly_job every night
+                  (expiry alerts + licence expiry, audited).
+                * This Streamlit app DISPLAYS the data (read-only
+                  SELECTs) and, for the one write users need, CALLS the
+                  PL/SQL procedure sp_publish_title. All licensing rules
+                  stay in PL/SQL: the publish call goes through the
+                  procedure and the Phase VI triggers, so a weekday,
+                  holiday or unlicensed-country attempt is denied with
+                  the database's own message and audited in AUDIT_LOG.
+                  The app itself has no INSERT/UPDATE/DELETE privilege.
+
 Run         : streamlit run innovation/dashboard.py
 Security    : Credentials come ONLY from environment variables.
-              Never hard-code passwords here.
-                 LG_DB_USER   (default lguard_viewer)
-                 LG_DB_PWD    (no default - required for live mode)
-                 LG_DB_HOST   (default localhost)
-                 LG_DB_PORT   (default 1521)
-                 LG_DB_SERVICE(default b_20251sen227_reine_lguard_db)
+                 LG_DB_USER    (default lguard_viewer)
+                 LG_DB_PWD     (required for live mode)
+                 LG_DB_HOST    (default localhost)
+                 LG_DB_PORT    (default 1521)
+                 LG_DB_SERVICE (default b_20251sen227_reine_lguard_db)
               Offline fallback reads innovation/data/dashboard_data.json
               exported by innovation/oracle_export.py from the same PDB.
 ============================================================
@@ -45,7 +53,7 @@ st.set_page_config(page_title="LicenseGuard - live compliance dashboard",
 
 # ----------------------------------------------------------------- helpers
 def connect():
-    """Open a read-only connection to the PDB with python-oracledb (thin mode)."""
+    """Open a read-only session to the PDB with python-oracledb (thin mode)."""
     import oracledb  # imported lazily so offline mode works without the driver
 
     return oracledb.connect(
@@ -71,14 +79,14 @@ def load_live(db_user, db_host, db_port, db_service):
             conn,
             f"""
             SELECT (SELECT COUNT(*) FROM {SCHEMA}.title)                    AS titles,
-                   (SELECT COUNT(*) FROM {SCHEMA}.licensor)                AS licensors,
-                   (SELECT COUNT(*) FROM {SCHEMA}.country)                 AS countries,
-                   (SELECT COUNT(*) FROM {SCHEMA}.licence)                 AS licences,
-                   SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)  AS active_licences,
-                   SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)  AS expired_licences,
-                   SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)  AS cancelled_licences,
+                   (SELECT COUNT(*) FROM {SCHEMA}.licensor)                 AS licensors,
+                   (SELECT COUNT(*) FROM {SCHEMA}.country)                  AS countries,
+                   (SELECT COUNT(*) FROM {SCHEMA}.licence)                  AS licences,
+                   SUM(CASE WHEN status = 'ACTIVE'    THEN 1 ELSE 0 END)     AS active_licences,
+                   SUM(CASE WHEN status = 'EXPIRED'   THEN 1 ELSE 0 END)    AS expired_licences,
+                   SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END)     AS cancelled_licences,
                    ROUND(SUM(CASE WHEN status = 'ACTIVE' THEN fee ELSE 0 END), 2) AS active_portfolio_fee,
-                   ROUND(AVG(fee), 2)                                      AS avg_fee
+                   ROUND(AVG(fee), 2)                                        AS avg_fee
               FROM {SCHEMA}.licence
             """,
         ).iloc[0].to_dict()
@@ -109,7 +117,7 @@ def load_live(db_user, db_host, db_port, db_service):
             f"""
             SELECT lt.country_code,
                    COUNT(DISTINCT l.title_id) AS licensed_titles,
-                   COUNT(*)                   AS active_licences
+                   COUNT(*)                    AS active_licences
               FROM {SCHEMA}.licence_territory lt
               JOIN {SCHEMA}.licence l ON l.licence_id = lt.licence_id
              WHERE l.status = 'ACTIVE'
@@ -162,10 +170,7 @@ def load_live(db_user, db_host, db_port, db_service):
                    p.title_id,
                    p.country_code,
                    p.status,
-                   {SCHEMA}.fn_is_licensed(p.title_id, p.country_code, TRUNC(SYSDATE)) AS still_licensed,
-                   {SCHEMA}.fn_days_remaining(
-                       (SELECT MIN(l.licence_id) FROM {SCHEMA}.licence l
-                         WHERE l.title_id = p.title_id AND l.status = 'ACTIVE')) AS sample_days_remaining
+                   {SCHEMA}.fn_is_licensed(p.title_id, p.country_code, TRUNC(SYSDATE)) AS still_licensed
               FROM {SCHEMA}.publication p
              WHERE p.status = 'LIVE'
              ORDER BY p.publication_id
@@ -209,6 +214,50 @@ def load_offline():
     return {k: pd.DataFrame(v) if isinstance(v, list) else v for k, v in raw.items()}
 
 
+def call_sp_publish_title(title_id, country_code):
+    """
+    The ONLY write path of the app: call the PL/SQL procedure, never raw DML.
+    Returns (publication_id, None) on success or (None, message) when the
+    database denies it (weekday/holiday -20102, unlicensed country -20104,
+    duplicate LIVE -20010, ...). The DENIED attempt is still audited.
+    """
+    import oracledb
+
+    conn = connect()
+    try:
+        cur = conn.cursor()
+        out_pub = cur.var(oracledb.DB_TYPE_NUMBER)
+        try:
+            cur.callproc(f"{SCHEMA}.SP_PUBLISH_TITLE",
+                         [int(title_id), country_code.upper().strip(), out_pub])
+            pub_id = out_pub.getvalue()
+            conn.commit()
+            return (pub_id[0] if isinstance(pub_id, list) else pub_id), None
+        finally:
+            cur.close()
+    except Exception as exc:  # noqa: BLE001 - surface the database's own verdict
+        return None, str(exc)
+    finally:
+        conn.close()
+
+
+def call_sp_safe_search_titles(keyword, country_code):
+    """Search box also goes through a PL/SQL procedure (bind-variable safe)."""
+    import oracledb
+
+    conn = connect()
+    try:
+        cur = conn.cursor()
+        out_cur = cur.var(oracledb.DB_TYPE_CURSOR)
+        cur.callproc(f"{SCHEMA}.SP_SAFE_SEARCH_TITLES",
+                     [keyword, country_code, out_cur])
+        rows = out_cur.getvalue().fetchall()
+        cols = [d[0] for d in out_cur.getvalue().description]
+        return pd.DataFrame(rows, columns=cols)
+    finally:
+        conn.close()
+
+
 # ----------------------------------------------------------------- loading
 st.title("LicenseGuard - live compliance dashboard")
 st.caption(
@@ -246,9 +295,15 @@ st.success(
     else "OFFLINE MODE - snapshot exported from the PDB by innovation/oracle_export.py."
 )
 
+# Explicit dynamic refresh: clears the 60-second cache and pulls fresh rows
+# from the PDB on the next run (new publications, alerts, audit rows ...).
+if st.button("Refresh live data (clears the 60-second cache)"):
+    st.cache_data.clear()
+    st.rerun()
+
 # ----------------------------------------------------------------- tabs
-tab_over, tab_expiry, tab_cost, tab_compliance = st.tabs(
-    ["Overview", "Expiry radar", "Cost analytics", "Compliance & audit"]
+tab_over, tab_expiry, tab_cost, tab_publish, tab_compliance = st.tabs(
+    ["Overview", "Expiry radar", "Cost analytics", "Publish (calls PL/SQL)", "Compliance & audit"]
 )
 
 with tab_over:
@@ -265,6 +320,12 @@ with tab_over:
     c2.metric("EXPIRED licences", int(kpi.get("expired_licences", 0) or 0))
     c3.metric("CANCELLED licences", int(kpi.get("cancelled_licences", 0) or 0))
     c4.metric("Average licence fee", f"{float(kpi.get('avg_fee', 0) or 0):,.0f}")
+
+    st.info(
+        "Smart automation: the DBMS_SCHEDULER job NIGHTLY_LGUARD_JOB runs "
+        "pkg_licence_guard.run_nightly_job every night at 00:00 - the alert "
+        "counts below are produced by that database job, not by this app."
+    )
 
     pub = data.get("publications")
     if pub is not None and len(pub):
@@ -304,6 +365,59 @@ with tab_cost:
         st.bar_chart(country.set_index("country_code")["licensed_titles"])
         st.dataframe(country, use_container_width=True)
 
+with tab_publish:
+    st.subheader("Publish a title - the app calls sp_publish_title, rules stay in PL/SQL")
+    st.markdown(
+        "This form has **no SQL of its own**: it calls the stored procedure "
+        "`sp_publish_title(title_id, country_code, publication_id OUT)`. "
+        "The procedure validates the licence and the Phase VI trigger "
+        "`trg_publication_dml_guard` enforces the weekday/holiday window and "
+        "the licensed-territory rule. If the database denies the publish, the "
+        "app only shows the database's message - and the DENIED attempt is "
+        "already recorded in AUDIT_LOG (see the Compliance tab)."
+    )
+    if mode != "live":
+        st.info(
+            "Publishing needs a live connection to the PDB "
+            "(set LG_DB_PWD and restart the app). Offline snapshots are read-only."
+        )
+    else:
+        left, right = st.columns(2)
+        with left.form("publish_form"):
+            st.number_input("Title ID", min_value=1, value=1, key="pub_title_id")
+            st.text_input("Country code (ISO, e.g. RW)", value="RW", max_chars=2, key="pub_country")
+            st.form_submit_button("Publish title (calls the procedure)", type="primary")
+            st.caption("Tip: try a weekday date scenario in SQL Developer first, or an "
+                       "unlicensed country such as KE, to see the database deny it.")
+        with right:
+            kw = st.text_input("Find a title ID first (calls sp_safe_search_titles)",
+                               value="Karl", key="search_kw")
+            if st.button("Search titles (procedure call)"):
+                try:
+                    res = call_sp_safe_search_titles(
+                        kw, st.session_state.get("pub_country", "RW"))
+                    st.dataframe(res, use_container_width=True)
+                except Exception as exc:  # noqa: BLE001
+                    st.error(f"Search denied by the database: {exc}")
+
+        if st.button("Run publish (sp_publish_title)", type="primary"):
+            tid = int(st.session_state.get("pub_title_id", 1))
+            ccode = str(st.session_state.get("pub_country", "RW"))
+            with st.spinner("Calling sp_publish_title on the PDB ..."):
+                pub_id, err = call_sp_publish_title(tid, ccode)
+            if pub_id is not None:
+                st.success(
+                    f"Published: the procedure returned publication_id = {pub_id}. "
+                    "Refresh the Compliance tab to see the new LIVE row and its "
+                    "ALLOWED audit entry."
+                )
+            else:
+                st.error(f"The database denied this publish:\n\n{err}")
+                st.info(
+                    "Check the Compliance tab: the same attempt appears in AUDIT_LOG "
+                    "as DENIED with user, table, operation and reason."
+                )
+
 with tab_compliance:
     st.subheader("LIVE publications vs licence coverage (checked with fn_is_licensed)")
     cov = data.get("coverage_check")
@@ -331,7 +445,8 @@ with tab_compliance:
 
 st.divider()
 st.caption(
-    "Read-only innovation layer. Business rules live in PL/SQL: "
-    "pkg_licence_guard, sp_* procedures, fn_* functions and the Phase VI triggers. "
-    "This dashboard cannot insert, update or delete anything."
+    "Read-only innovation layer: the app displays data and calls procedures "
+    "(sp_publish_title, sp_safe_search_titles, fn_is_licensed). All licensing "
+    "rules stay in PL/SQL - pkg_licence_guard, sp_* procedures and the Phase VI "
+    "triggers. This dashboard account has no INSERT/UPDATE/DELETE privilege."
 )

@@ -96,8 +96,8 @@ python scripts/profile_dataset.py data/raw/netflix_titles.csv   # prints the cou
 
 **Phase VII — innovation (`innovation/`)**
 
-15. As `REINE_ADMIN`, run `innovation/grants_for_dashboard.sql` (read-only grants for the viewer role) and, optionally, `innovation/scheduler_nightly_job.sql` (nightly `DBMS_SCHEDULER` job).
-16. `pip install -r innovation/requirements.txt`; set the `LG_DB_*` environment variables (password from your Phase VI viewer account — placeholder only, never commit it) and run `streamlit run innovation/dashboard.py`. For the offline snapshot: `python innovation/oracle_export.py` writes `innovation/data/dashboard_data.json`. Full instructions: [`innovation/README.md`](innovation/README.md).
+15. As `REINE_ADMIN`, run `innovation/grants_for_dashboard.sql` (viewer-role SELECTs plus EXECUTE only on `sp_publish_title` and `sp_safe_search_titles`) and `innovation/scheduler_nightly_job.sql` (the nightly `DBMS_SCHEDULER` job).
+16. `pip install -r innovation/requirements.txt`; set the `LG_DB_*` environment variables (password from your Phase VI viewer account — placeholder only, never commit it) and run `streamlit run innovation/dashboard.py`, then open http://localhost:8501. The Publish tab calls `sp_publish_title`; the search box calls `sp_safe_search_titles`. For the offline snapshot: `python innovation/oracle_export.py` writes `innovation/data/dashboard_data.json`. Full instructions and demo script: [`innovation/README.md`](innovation/README.md).
 
 **Documentation artifacts**
 
@@ -124,11 +124,12 @@ python scripts/profile_dataset.py data/raw/netflix_titles.csv   # prints the cou
 
 ## 7. Innovation (Phase VII)
 
-LicenseGuard's interactive layer combines **a live analytics dashboard** (Streamlit + python-oracledb, thin mode) with **smart database automation** (a `DBMS_SCHEDULER` nightly job calling `pkg_licence_guard.run_nightly_job`).
+The innovation is **smart automation combined with an interactive interface**:
 
-- The dashboard connects to PDB `b_20251sen227_reine_lguard_db` as the **read-only** user `lguard_viewer` and shows licence KPIs by status, a 30/60/90-day expiry radar with fee-at-risk, the costliest contracts with fee-per-day, top licensed countries, a LIVE-publications coverage spot-check that calls the granted function `fn_is_licensed`, and the DENIED audit trail per user and table.
-- Business rules stay in PL/SQL: the tool cannot insert, update or delete, so trigger rules (weekday/holiday windows, geo-compliance) cannot be bypassed by the innovation layer.
-- Documentation, connection instructions (environment variables only), run steps and screenshot list: [`innovation/README.md`](innovation/README.md). Evidence screenshots belong in `innovation/screenshots/`.
+- **Smart automation:** the `DBMS_SCHEDULER` job `NIGHTLY_LGUARD_JOB` (`innovation/scheduler_nightly_job.sql`) runs `pkg_licence_guard.run_nightly_job` every night at 00:00, so expiry alerts are created in bulk and stale licences are marked `EXPIRED` inside the database, audited, with nobody logged in.
+- **Interactive interface:** the Streamlit app (`innovation/dashboard.py`, python-oracledb thin mode) connects live to PDB `b_20251sen227_reine_lguard_db` as the least-privilege viewer account. It **displays** licence KPIs by status, a 30/60/90-day expiry radar with fee-at-risk, the costliest contracts with fee-per-day, top licensed countries, LIVE-publication coverage spot-checks through `fn_is_licensed`, and the ALLOWED/DENIED audit trail — and it **calls PL/SQL procedures** for the one write users need: the *Publish (calls PL/SQL)* tab submits `sp_publish_title(title_id, country_code, publication_id OUT)` and the search box calls `sp_safe_search_titles`.
+- **All licensing rules stay in PL/SQL; the app only displays data and calls procedures.** Its account has no INSERT/UPDATE/DELETE privilege: a publish on a weekday/holiday is denied by the trigger through the app (ORA-20102/20103), an unlicensed country is blocked with ORA-20104, and both outcomes appear as DENIED in `AUDIT_LOG` — visible live on the app's Compliance tab.
+- Documentation, connection instructions (environment variables only), run steps and the screenshot list: [`innovation/README.md`](innovation/README.md). Evidence screenshots belong in `innovation/screenshots/`.
 
 ## 8. Data pipeline, challenges and future work
 

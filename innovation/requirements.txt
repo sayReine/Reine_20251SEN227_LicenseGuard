@@ -3,4 +3,3 @@
 streamlit>=1.40
 pandas>=2.0
 python-oracledb>=2.4      # thin mode - no Oracle client install needed
-matplotlib>=3.8           # only used by scripts/make_pipeline_diagram.py

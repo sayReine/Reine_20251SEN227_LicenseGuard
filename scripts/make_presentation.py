@@ -206,18 +206,24 @@ set_notes(s, "This is the 'show, don't tell' slide. During the live demo: try an
 
 # ---------------- Slide 8: Innovation (live demo) ----------------
 s = new_slide()
-add_band(s, "Innovation - live demo", "A read-only interactive dashboard on my PDB + scheduled automation")
+add_band(s, "Innovation - live demo", "Smart automation + a Streamlit interface that calls PL/SQL procedures")
 add_bullets(s, 0.7, 1.7, 12.0, 5.1, [
-    "Tool: Python Streamlit + python-oracledb (thin mode) - innovation/dashboard.py.",
-    "Connects live to PDB b_20251sen227_reine_lguard_db as lguard_viewer (read-only role) - it cannot bypass any PL/SQL rule: business rules stay in the database.",
-    "Shows: licence KPIs by status, 30/60/90-day expiry radar, top licensed countries and costliest contracts, LIVE publications vs licence coverage spot-check through fn_is_licensed, DENIED audit attempts per user and table.",
-    "Smart automation: DBMS_SCHEDULER job (innovation/scheduler_nightly_job.sql) runs pkg_licence_guard.run_nightly_job every night - alerts + expirations happen even with nobody logged in.",
-    "Offline fallback: innovation/oracle_export.py re-exports the same queries to JSON for the dashboard.",
-    "Run: streamlit run innovation/dashboard.py (connection settings from environment variables only - no secrets committed).",
-], size=15)
-set_notes(s, "Switch to the running Streamlit app here. Filter by status, hover the expiry "
-             "bars, open the Compliance tab and show the DENIED attempts pulled from "
-             "AUDIT_LOG. Emphasise the viewer account: the tool physically cannot write.")
+    "Smart automation: DBMS_SCHEDULER job NIGHTLY_LGUARD_JOB (innovation/scheduler_nightly_job.sql) runs pkg_licence_guard.run_nightly_job nightly - bulk expiry alerts (cursor + BULK COLLECT + FORALL) and licence expiry, audited, with nobody logged in.",
+    "Interactive interface: Python Streamlit + python-oracledb (innovation/dashboard.py) connects live to PDB b_20251sen227_reine_lguard_db.",
+    "The app displays data: licence KPIs by status, 30/60/90-day expiry radar with fee-at-risk, costliest contracts with fee-per-day, top licensed countries, LIVE-publication coverage re-checked through fn_is_licensed, and the ALLOWED/DENIED audit trail.",
+    "The app calls procedures, never raw DML: the Publish tab submits sp_publish_title(title_id, country_code, publication_id OUT) and the search box calls sp_safe_search_titles - the account holds SELECT + EXECUTE grants only.",
+    "All licensing rules stay in PL/SQL: publishing on a weekday/holiday is denied through the app with ORA-20102/20103, an unlicensed country with ORA-20104 - and each denial appears as DENIED in AUDIT_LOG on the Compliance tab.",
+    "Run it: set LG_DB_* environment variables (no committed secrets), then streamlit run innovation/dashboard.py and open http://localhost:8501.",
+], size=14)
+set_notes(s, "Run the app exactly this way in the demo: (1) python -m streamlit run "
+             "innovation/dashboard.py from the repository root, (2) open "
+             "http://localhost:8501, (3) show the LIVE MODE banner naming the PDB, "
+             "(4) walk Overview -> Expiry radar -> Cost analytics, (5) in the Publish "
+             "tab search a title via sp_safe_search_titles, publish it in RW to show "
+             "the publication_id returned by sp_publish_title, then retry with KE to "
+             "show the database's ORA-20104 denial displayed by the app, (6) finish on "
+             "the Compliance tab showing the matching DENIED audit row, and in SQL "
+             "Developer show user_scheduler_jobs with NIGHTLY_LGUARD_JOB ENABLED.")
 
 # ---------------- Slide 9: Results & data pipeline ----------------
 s = new_slide()
