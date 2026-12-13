@@ -82,11 +82,12 @@ Demo script for the Publish tab:
 
 The deployed app at `licenseguard.streamlit.app` runs on Streamlit's servers, so it cannot open a TCP session to the Oracle PDB that lives on your own machine - and its runtime (Python 3.14) cannot install `python-oracledb` at all (no wheels published yet). The deployment therefore runs in **OFFLINE snapshot mode** using data exported from your real PDB:
 
-1. On your machine, with the PDB running: `python innovation/oracle_export.py` (after setting the `LG_DB_*` variables). This writes `innovation/data/dashboard_data.json` - a snapshot of the same live queries.
-2. Commit and push that JSON file (it is real data from your PDB; refresh and re-push it whenever you want the deployed app updated).
-3. In the Streamlit Cloud app settings, keep the main module path `innovation/dashboard.py`. The dependency step now installs only `streamlit` and `pandas` (see `innovation/requirements.txt`), so the build succeeds.
-4. Reboot the cloud app. Its banner will read **OFFLINE MODE - snapshot exported from the PDB ...**, which is the expected and honest behaviour for a cloud copy; the Publish tab shows its live-mode-only notice there.
-5. The final exam demo is performed **locally in LIVE MODE** (previous section), where the app calls `sp_publish_title` and the triggers deny/audit in real time. If you ever want the cloud app live as well, host the database on a reachable endpoint (or an Oracle Cloud ADB), then add `python-oracledb` back to `requirements.txt` and set the connection details in the app's **Secrets** (never in code).
+1. **Push the repository to GitHub first** - Streamlit Cloud clones `main` from GitHub, not your local disk. Until the fixed `innovation/requirements.txt` (no `python-oracledb`) is pushed, every reboot rebuilds the old file and keeps failing with *"No matching distribution found for python-oracledb"*.
+2. On your machine, with the PDB running: `python innovation/oracle_export.py` (after setting the `LG_DB_*` variables). This writes `innovation/data/dashboard_data.json` - a snapshot of the same live queries.
+3. Commit and push that JSON file (it is real data from your PDB; refresh and re-push it whenever you want the deployed app updated). Before the snapshot exists the cloud app still boots and shows an "AWAITING SNAPSHOT" banner with empty, self-explaining panels.
+4. In the Streamlit Cloud app settings, keep the main module path `innovation/dashboard.py`. The dependency step installs only `streamlit` and `pandas` (see `innovation/requirements.txt`), so the build succeeds.
+5. Reboot the cloud app. Its banner will read **OFFLINE MODE - snapshot exported from the PDB ...**, which is the expected and honest behaviour for a cloud copy; the Publish tab shows its live-mode-only notice there.
+6. The final exam demo is performed **locally in LIVE MODE** (previous section), where the app calls `sp_publish_title` and the triggers deny/audit in real time. If you ever want the cloud app live as well, host the database on a reachable endpoint (or an Oracle Cloud ADB), then add `python-oracledb` back to `requirements.txt` and set the connection details in the app's **Secrets** (never in code).
 
 ## How to run
 

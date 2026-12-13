@@ -280,6 +280,12 @@ if os.environ.get("LG_DB_PWD"):
         st.warning(f"Live connection failed ({exc}). Using the exported snapshot.")
 if data is None:
     data = load_offline()
+    if data is None:
+        # No live credentials and no exported snapshot yet (typical for the
+        # Streamlit Community Cloud copy). Render the app shell instead of
+        # stopping, so the deployment boots and every panel explains itself.
+        data = {}
+        mode = "awaiting_snapshot"
 
 if data is None:
     st.error(
@@ -290,12 +296,22 @@ if data is None:
     )
     st.stop()
 
-st.success(
-    "LIVE MODE - reading PDB b_20251sen227_reine_lguard_db as read-only lguard_viewer."
-    if mode == "live"
-    else "OFFLINE MODE - snapshot exported from the PDB by innovation/oracle_export.py "
-         "(this is the expected mode for the Streamlit Community Cloud deployment)."
-)
+if mode == "live":
+    st.success(
+        "LIVE MODE - reading PDB b_20251sen227_reine_lguard_db as read-only lguard_viewer."
+    )
+elif mode == "offline":
+    st.success(
+        "OFFLINE MODE - snapshot exported from the PDB by innovation/oracle_export.py "
+        "(this is the expected mode for the Streamlit Community Cloud deployment)."
+    )
+else:
+    st.warning(
+        "AWAITING SNAPSHOT - no live credentials and no exported data yet. "
+        "For the local LIVE demo set LG_DB_PWD and restart; to feed the deployed "
+        "cloud app run `python innovation/oracle_export.py` and commit "
+        "innovation/data/dashboard_data.json. Panels stay empty until then."
+    )
 
 # Explicit dynamic refresh: clears the 60-second cache and pulls fresh rows
 # from the PDB on the next run (new publications, alerts, audit rows ...).
@@ -309,19 +325,25 @@ tab_over, tab_expiry, tab_cost, tab_publish, tab_compliance = st.tabs(
 )
 
 with tab_over:
-    kpi = data.get("kpi", {})
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Titles in catalogue", int(kpi.get("titles", 0) or 0))
-    c2.metric("Licensors", int(kpi.get("licensors", 0) or 0))
-    c3.metric("Countries", int(kpi.get("countries", 0) or 0))
-    c4.metric("Licences total", int(kpi.get("licences", 0) or 0))
-    c5.metric("Active portfolio fee", f"{float(kpi.get('active_portfolio_fee', 0) or 0):,.0f}")
+    kpi = data.get("kpi", {}) or {}
+    if mode == "awaiting_snapshot":
+        st.info(
+            "KPI cards appear as soon as a snapshot is exported "
+            "(`python innovation/oracle_export.py`) or the app runs in LIVE MODE."
+        )
+    else:
+        c1, c2, c3, c4, c5 = st.columns(5)
+        c1.metric("Titles in catalogue", int(kpi.get("titles", 0) or 0))
+        c2.metric("Licensors", int(kpi.get("licensors", 0) or 0))
+        c3.metric("Countries", int(kpi.get("countries", 0) or 0))
+        c4.metric("Licences total", int(kpi.get("licences", 0) or 0))
+        c5.metric("Active portfolio fee", f"{float(kpi.get('active_portfolio_fee', 0) or 0):,.0f}")
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("ACTIVE licences", int(kpi.get("active_licences", 0) or 0))
-    c2.metric("EXPIRED licences", int(kpi.get("expired_licences", 0) or 0))
-    c3.metric("CANCELLED licences", int(kpi.get("cancelled_licences", 0) or 0))
-    c4.metric("Average licence fee", f"{float(kpi.get('avg_fee', 0) or 0):,.0f}")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("ACTIVE licences", int(kpi.get("active_licences", 0) or 0))
+        c2.metric("EXPIRED licences", int(kpi.get("expired_licences", 0) or 0))
+        c3.metric("CANCELLED licences", int(kpi.get("cancelled_licences", 0) or 0))
+        c4.metric("Average licence fee", f"{float(kpi.get('avg_fee', 0) or 0):,.0f}")
 
     st.info(
         "Smart automation: the DBMS_SCHEDULER job NIGHTLY_LGUARD_JOB runs "
